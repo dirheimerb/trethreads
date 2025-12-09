@@ -4,6 +4,8 @@ import { Metadata } from 'next'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { getArticleBySlug, getAllSlugs } from '@/data/articles'
+import ReadingProgress from '@/components/ReadingProgress'
+import CodeBlock from '@/components/CodeBlock'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -49,10 +51,12 @@ export default async function ArticlePage({ params }: Props) {
   }
 
   return (
-    <article className="article-page">
-      <Link href="/" className="back-link">
-        ← Back to articles
-      </Link>
+    <>
+      <ReadingProgress />
+      <article className="article-page">
+        <Link href="/" className="back-link">
+          ← Back to articles
+        </Link>
 
       <header className="article-header">
         <div className="article-meta">
@@ -67,7 +71,12 @@ export default async function ArticlePage({ params }: Props) {
       </header>
 
       <div className="article-body">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+        <ReactMarkdown 
+          remarkPlugins={[remarkGfm]}
+          components={{
+            code: CodeBlock
+          }}
+        >
           {article.content}
         </ReactMarkdown>
       </div>
@@ -85,6 +94,7 @@ export default async function ArticlePage({ params }: Props) {
           Read on Medium
         </a>
       )}
-    </article>
+      </article>
+    </>
   )
 }

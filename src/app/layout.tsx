@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import ThemeToggle from '@/components/ThemeToggle'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -28,24 +29,29 @@ export default function RootLayout({
 
   return (
     <html lang="en">
+      <head>
+        <link rel="alternate" type="application/rss+xml" title="trethreads RSS Feed" href="/rss.xml" />
+      </head>
       <body>
-        <header className="header">
+        <a href="#main-content" className="skip-link">Skip to main content</a>
+        <header className="header" role="banner">
           <div className="header-inner">
             <Link href="/" className="logo">
               tre<span className="logo-light">threads</span>
             </Link>
-            <nav className="nav">
+            <nav className="nav" role="navigation" aria-label="Main navigation">
               <Link href="/" className="nav-link">Articles</Link>
               <Link href="/about" className="nav-link">About</Link>
+              <ThemeToggle />
             </nav>
           </div>
         </header>
 
-        <main className="main">
+        <main className="main" id="main-content" tabIndex={-1}>
           {children}
         </main>
 
-        <footer className="footer">
+        <footer className="footer" role="contentinfo">
           <div className="footer-inner">
             <p className="footer-text">
               © {currentYear} trethreads. All rights reserved.
@@ -56,6 +62,7 @@ export default function RootLayout({
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="footer-link"
+                aria-label="Visit us on Medium (opens in new tab)"
               >
                 Medium
               </a>
@@ -64,6 +71,7 @@ export default function RootLayout({
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="footer-link"
+                aria-label="Follow us on Twitter (opens in new tab)"
               >
                 Twitter
               </a>
@@ -72,6 +80,7 @@ export default function RootLayout({
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="footer-link"
+                aria-label="View our code on GitHub (opens in new tab)"
               >
                 GitHub
               </a>

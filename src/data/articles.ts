@@ -1,3 +1,5 @@
+import { mediumUsername } from "@/lib/config"
+
 export interface Article {
   slug: string
   title: string
@@ -17,7 +19,7 @@ export const articles: Article[] = [
     date: 'December 8, 2024',
     tag: 'Relationships',
     readTime: '6 min read',
-    mediumUrl: 'https://medium.com/@yourusername/why-we-stopped-talking',
+    mediumUrl: `https://medium.com/${mediumUsername}/why-we-stopped-talking`,
     content: `
 Something shifted in how we communicate, and most of us didn't notice until it was already gone.
 
@@ -51,7 +53,7 @@ I don't know if we'll choose that path. But I know what we lose if we don't.
     date: 'December 1, 2024',
     tag: 'Tech',
     readTime: '7 min read',
-    mediumUrl: 'https://medium.com/@yourusername/boring-technology',
+    mediumUrl: `https://medium.com/${mediumUsername}/boring-technology`,
     content: `
 Every few months, a new framework promises to change everything. And every few months, I watch teams rewrite working systems to chase that promise.
 
@@ -87,7 +89,7 @@ The third question is the hardest to answer honestly. But it's the most importan
     date: 'November 24, 2024',
     tag: 'Politics',
     readTime: '8 min read',
-    mediumUrl: 'https://medium.com/@yourusername/democracy-requires-losing',
+    mediumUrl: `https://medium.com/${mediumUsername}/democracy-requires-losing`,
     content: `
 Here's an uncomfortable truth: democracy only works if roughly half the country is disappointed after every election.
 
@@ -119,7 +121,7 @@ That's not cynicism. That's the system working as intended.
     date: 'November 15, 2024',
     tag: 'Relationships',
     readTime: '9 min read',
-    mediumUrl: 'https://medium.com/@yourusername/co-parenting-across-divide',
+    mediumUrl: `https://medium.com/${mediumUsername}/co-parenting-across-divide`,
     content: `
 My ex and I don't agree on much anymore. Different values, different priorities, different visions for how life should work. We ended our marriage because those gaps became unbridgeable.
 
@@ -157,7 +159,7 @@ We don't have to like each other. We just have to keep showing up.
     date: 'November 1, 2024',
     tag: 'Tech',
     readTime: '10 min read',
-    mediumUrl: 'https://medium.com/@yourusername/why-i-left-big-tech',
+    mediumUrl: `https://medium.com/${mediumUsername}/why-i-left-big-tech`,
     content: `
 I spent years at companies you've heard of, working on products used by millions. The compensation was excellent. The problems were technically interesting. By most measures, I'd made it.
 
@@ -192,4 +194,14 @@ export function getArticleBySlug(slug: string): Article | undefined {
 
 export function getAllSlugs(): string[] {
   return articles.map(article => article.slug)
+}
+
+export function addUsernameToMediumUrl(article: Article): Article {
+  if (article.mediumUrl && article.mediumUrl.includes('@yourusername')) {
+    return {
+      ...article,
+      mediumUrl: article.mediumUrl.replace('@yourusername', mediumUsername)
+    }
+  }
+  return article
 }
